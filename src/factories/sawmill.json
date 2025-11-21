@@ -1,0 +1,17 @@
+{
+  "id": "sawmill",
+  "name": "Sawmill",
+  "description": "A sawmill is a factory that produces wood.",
+  "build_time": 20,
+  "cost": {
+    "wood": 100
+  },
+  "requirements": {
+    "villagers": [1, 10]
+  },
+  "consimes": {},
+  "produces": {
+    "wood": 1
+  },
+  "rate": 10
+}

@@ -1,5 +1,5 @@
 <template lang="pug">
-q-layout(view="lHh Lpr lFf")
+q-layout(view="hHh lpR fFf")
   q-header(elevated)
     q-toolbar
       q-btn(
@@ -8,75 +8,33 @@ q-layout(view="lHh Lpr lFf")
         round
         icon="menu"
         aria-label="Menu"
-        @click="toggleLeftDrawer"
+        @click="leftDrawerOpen = !leftDrawerOpen"
       )
-      q-toolbar-title Quasar Asppss
-      div Quasar v{{ $q.version }}
+      q-toolbar-title Similization
+      div Time: {{ worldStore.timeString }}
+      q-btn(
+        flat
+        dense
+        round
+        icon="menu"
+        aria-label="Menu"
+        @click="rightDrawerOpen = !rightDrawerOpen"
+      )
   q-drawer(v-model="leftDrawerOpen" show-if-above bordered)
-    q-list
-      q-item-label(header) Essential Links
-      EssentialLink(
-        v-for="link in linksList"
-        :key="link.title"
-        v-bind="link"
-      )
+    LeftMenu
   q-page-container
     router-view
+  q-drawer(v-model="rightDrawerOpen" side="right" show-if-above bordered)
+    RightMenu
 </template>
 
 <script setup>
-/* eslint-disable no-unused-vars */
 import { ref } from 'vue'
-import EssentialLink from 'components/EssentialLink.vue'
+import LeftMenu from 'src/components/LeftMenu.vue'
+import RightMenu from 'src/components/RightMenu.vue'
+import { useWorldStore } from 'src/stores/world.store'
 
-const linksList = [
-  {
-    title: 'Docs',
-    caption: 'quasar.dev',
-    icon: 'school',
-    link: 'https://quasar.dev',
-  },
-  {
-    title: 'Github',
-    caption: 'github.com/quasarframework',
-    icon: 'code',
-    link: 'https://github.com/quasarframework',
-  },
-  {
-    title: 'Discord Chat Channel',
-    caption: 'chat.quasar.dev',
-    icon: 'chat',
-    link: 'https://chat.quasar.dev',
-  },
-  {
-    title: 'Forum',
-    caption: 'forum.quasar.dev',
-    icon: 'record_voice_over',
-    link: 'https://forum.quasar.dev',
-  },
-  {
-    title: 'Twitter',
-    caption: '@quasarframework',
-    icon: 'rss_feed',
-    link: 'https://twitter.quasar.dev',
-  },
-  {
-    title: 'Facebook',
-    caption: '@QuasarFramework',
-    icon: 'public',
-    link: 'https://facebook.quasar.dev',
-  },
-  {
-    title: 'Quasar Awesome',
-    caption: 'Community Quasar projects',
-    icon: 'favorite',
-    link: 'https://awesome.quasar.dev',
-  },
-]
-
+const worldStore = useWorldStore()
 const leftDrawerOpen = ref(false)
-
-function toggleLeftDrawer() {
-  leftDrawerOpen.value = !leftDrawerOpen.value
-}
+const rightDrawerOpen = ref(false)
 </script>

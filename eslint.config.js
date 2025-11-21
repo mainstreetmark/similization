@@ -69,5 +69,13 @@ export default [
     },
   },
 
+  {
+    files: ['**/*.vue'],
+    rules: {
+      // Disable JS no-unused-vars for Vue files - Vue plugin handles template usage
+      'no-unused-vars': 'off',
+    },
+  },
+
   prettierSkipFormatting,
 ]

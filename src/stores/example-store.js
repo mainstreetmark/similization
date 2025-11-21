@@ -14,6 +14,7 @@ export const useCounterStore = defineStore('counter', {
       this.counter++
     },
   },
+  persist: true,
 })
 
 if (import.meta.hot) {

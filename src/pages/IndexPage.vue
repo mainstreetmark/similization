@@ -1,12 +1,15 @@
 <template lang="pug">
 q-page.flex.flex-center
-  img(
-    alt="Quasar logo"
-    src="~assets/quasar-logo-vertical.svg"
-    style="width: 200px; height: 200px"
-  )
+  q-btn(label="Chop Wood" @click="addWood")
+  p Wood: {{ RSRC.wood }}
 </template>
 
 <script setup>
-//
+import { useRsrcStore } from 'stores/rsrc.store'
+
+const RSRC = useRsrcStore().rsrc
+
+function addWood() {
+  RSRC.wood++
+}
 </script>
