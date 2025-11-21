@@ -1,0 +1,17 @@
+{
+  "id": "iron_mine",
+  "name": "Iron Mine",
+  "description": "A iron mine is a factory that produces iron.",
+  "build_time": 20,
+  "cost": {
+    "wood": 100
+  },
+  "requirements": {
+    "villagers": [1, 10]
+  },
+  "consumes": {},
+  "produces": {
+    "iron": 1
+  },
+  "rate": 10
+}

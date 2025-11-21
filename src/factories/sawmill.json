@@ -4,14 +4,19 @@
   "description": "A sawmill is a factory that produces wood.",
   "build_time": 20,
   "cost": {
-    "wood": 100
+    "wood": 10
+  },
+  "refund": {
+    "wood": 7
   },
   "requirements": {
-    "villagers": [1, 10]
+    "villagers": 1
   },
-  "consimes": {},
+  "consumes": {
+    "tree": 1
+  },
   "produces": {
-    "wood": 1
+    "wood": 2
   },
   "rate": 10
 }

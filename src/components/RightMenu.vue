@@ -1,14 +1,22 @@
 <template lang="pug">
-pre {{ RSRC }}
-//- q-item(clickable tag="a" target="_blank" :href="props.link")
-//-   q-item-section(v-if="props.icon" avatar)
-//-     q-icon(:name="props.icon")
-//-   q-item-section
-//-     q-item-label {{ props.title }}
-//-     q-item-label(caption) {{ props.caption }}
+template(v-for="resource in Object.keys(RSRC.rsrc)")
+  q-item
+    q-item-section(avatar)
+      q-icon(:name="resource")
+    q-item-section
+      q-item-label {{ RSRC.get_resource(resource).name }}
+      q-item-label(caption) {{ RSRC.get_resource(resource).description }}
+    q-item-section(side)
+      q-item-label {{ Math.floor(RSRC.rsrc[resource]).toLocaleString() }}
+      q-item-label(caption) {{ RSRC.get_resource_rate(resource).toFixed(2) }}/d
+
+pre {{ RSRC.rsrc }}
+pre {{ FACTORIES.factories }}
 </template>
 
 <script setup>
 import { useRsrcStore } from 'stores/rsrc.store'
-const RSRC = useRsrcStore().rsrc
+import { useFactoriesStore } from 'stores/factories.store'
+const RSRC = useRsrcStore()
+const FACTORIES = useFactoriesStore()
 </script>
